@@ -787,6 +787,9 @@ bool Config::Reload(std::filesystem::path iniPath)
             DisableFlipMetering.set_from_config(readBool("NvApi", "DisableFlipMetering"));
             DisableOTA.set_from_config(readBool("NvApi", "DisableOTA"));
             SpoofGpuArch.set_from_config(readBool("NvApi", "SpoofGpuArch"));
+            SpoofArch.set_from_config(readUInt("NvApi", "SpoofArch"));
+            SpoofImpl.set_from_config(readUInt("NvApi", "SpoofImpl"));
+            
         }
 
         // Spoofing
