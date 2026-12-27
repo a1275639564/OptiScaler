@@ -115,8 +115,7 @@ jobs:
       working-directory: ${{ github.workspace }}
       shell: powershell
       run: |
-        cd .\signed
-        copy .\OptiScaler.dll '${{ github.workspace }}\x64\Release\a\OptiScaler.dll' -Force
+        New-Item -ItemType Directory -Force -Path '${{ github.workspace }}\x64\Release\a'Copy-Item '${{ github.workspace }}\x64\Release\OptiScaler.dll' '${{ github.workspace }}\x64\Release\a\OptiScaler.dll' -Force
 
     - name: Compress the artifact 
       run: |
