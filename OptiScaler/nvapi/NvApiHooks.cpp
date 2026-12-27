@@ -46,6 +46,7 @@ NvAPI_Status __stdcall NvApiHooks::hkNvAPI_GPU_GetArchInfo(NvPhysicalGpuHandle h
         // for DLSS on 3060 cards
         if (SpoofGpuArch.value_or_default())
         {
+            // spoof 4090 for 3060
             if (SpoofArch.has_value())
             {
                 pGpuArchInfo->architecture = *SpoofArch;
@@ -54,6 +55,8 @@ NvAPI_Status __stdcall NvApiHooks::hkNvAPI_GPU_GetArchInfo(NvPhysicalGpuHandle h
             {
                 pGpuArchInfo->implementation = *SpoofImpl;
             }
+            LOG_INFO("Spoofed arch: {0:X} impl: {1:X} rev: {2:X}!", pGpuArchInfo->architecture,
+                     pGpuArchInfo->implementation, pGpuArchInfo->revision);
         }
         // for DLSS on 16xx cards
         // Can't spoof ada for DLSSG here as that breaks DLSS/DLSSD
