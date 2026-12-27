@@ -46,7 +46,7 @@ NvAPI_Status __stdcall NvApiHooks::hkNvAPI_GPU_GetArchInfo(NvPhysicalGpuHandle h
         // for DLSS on 3060 cards
         if (pGpuArchInfo->architecture == 0x0170)
         {
-            //spoof 4090 for 3060
+            // spoof 4090 for 3060
             pGpuArchInfo->architecture = 0x0190;
             pGpuArchInfo->implementation = 0x2;
             LOG_INFO("Spoofed arch: {0:X} impl: {1:X} rev: {2:X}!", pGpuArchInfo->architecture,
