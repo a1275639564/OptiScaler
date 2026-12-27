@@ -722,6 +722,8 @@ class Config
     CustomOptional<bool> DisableFlipMetering { false };
     CustomOptional<bool> DisableOTA { false };
     CustomOptional<bool> SpoofGpuArch { true };
+    CustomOptional<uint32_t> SpoofArch { 0x190 };
+    CustomOptional<uint32_t> SpoofImpl { 0x02 };
 
     // Spoofing
     CustomOptional<bool, SoftDefault> DxgiSpoofing { true };
