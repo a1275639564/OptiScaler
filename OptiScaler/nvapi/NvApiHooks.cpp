@@ -44,16 +44,16 @@ NvAPI_Status __stdcall NvApiHooks::hkNvAPI_GPU_GetArchInfo(NvPhysicalGpuHandle h
         LOG_DEBUG("Original arch: {0:X} impl: {1:X} rev: {2:X}!", pGpuArchInfo->architecture,
                   pGpuArchInfo->implementation, pGpuArchInfo->revision);
         // for DLSS on 3060 cards
-        if (SpoofGpuArch.value_or_default())
+        if (Config::Instance()->SpoofGpuArch.value_or_default())
         {
             // spoof 4090 for 3060
-            if (SpoofArch.has_value())
+            if (Config::Instance()->SpoofArch.has_value())
             {
-                pGpuArchInfo->architecture = *SpoofArch;
+                pGpuArchInfo->architecture = *Config::Instance()->SpoofArch;
             }
-            if (SpoofImpl.has_value())
+            if (Config::Instance()->SpoofImpl.has_value())
             {
-                pGpuArchInfo->implementation = *SpoofImpl;
+                pGpuArchInfo->implementation = *Config::Instance()->SpoofImpl;
             }
             LOG_INFO("Spoofed arch: {0:X} impl: {1:X} rev: {2:X}!", pGpuArchInfo->architecture,
                      pGpuArchInfo->implementation, pGpuArchInfo->revision);
