@@ -44,12 +44,11 @@ NvAPI_Status __stdcall NvApiHooks::hkNvAPI_GPU_GetArchInfo(NvPhysicalGpuHandle h
         LOG_DEBUG("Original arch: {0:X} impl: {1:X} rev: {2:X}!", pGpuArchInfo->architecture,
                   pGpuArchInfo->implementation, pGpuArchInfo->revision);
         // for DLSS on 3060 cards
-        if (pGpuArchInfo->architecture == NV_GPU_ARCHITECTURE_GA100 &&
-            pGpuArchInfo->implementation > NV_GPU_ARCH_IMPLEMENTATION_GA106)
+        if (pGpuArchInfo->architecture == 0x0170)
         {
             //spoof 4090 for 3060
-            pGpuArchInfo->architecture = NV_GPU_ARCHITECTURE_AD100;
-            pGpuArchInfo->implementation = NV_GPU_ARCH_IMPLEMENTATION_AD102;
+            pGpuArchInfo->architecture = 0x0190;
+            pGpuArchInfo->implementation = 0x2;
             LOG_INFO("Spoofed arch: {0:X} impl: {1:X} rev: {2:X}!", pGpuArchInfo->architecture,
                      pGpuArchInfo->implementation, pGpuArchInfo->revision);
         }
